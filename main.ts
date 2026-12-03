@@ -46,6 +46,10 @@ expect(!saved.includes("\r"), "entry must be a single line (no CR)");
 expect(saved.trim().length > 0, "entry must not be only whitespace");
 expect(saved === saved.trim(), "entry must not start or end with whitespace");
 expect(saved === EXCUSE, "file content must equal the entry line");
+expect(
+  /burrito/i.test(saved) && /frozen/i.test(saved),
+  "entry must stay on subject: a burrito still frozen in the middle",
+);
 
 // Final byte-level guard: the last byte on disk is the closing
 // period of the sentence, never a stray newline.
